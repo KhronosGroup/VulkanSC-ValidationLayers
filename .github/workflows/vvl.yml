@@ -190,6 +190,8 @@ jobs:
         arch: [ amd64 ]
         config: [ debug, release ]
     steps:
+      - name: git configure long path
+        run: git config --global core.longpaths true
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:

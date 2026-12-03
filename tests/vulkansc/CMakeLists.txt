@@ -88,6 +88,7 @@ target_sources(vksc_layer_validation_tests PRIVATE
     negative/render_pass.cpp
     negative/shader_spirv.cpp
     negative/wsi.cpp
+    pcutil/pcwriter.cpp
     positive/implicit.cpp
     positive/instance.cpp
     positive/others.cpp
@@ -129,6 +130,7 @@ endif()
 
 find_package(GTest CONFIG)
 find_package(glslang CONFIG)
+find_package(VulkanSCPCUtil CONFIG REQUIRED)
 
 target_link_libraries(vksc_layer_validation_tests PRIVATE
     VkLayer_utils
@@ -137,6 +139,7 @@ target_link_libraries(vksc_layer_validation_tests PRIVATE
     SPIRV-Headers::SPIRV-Headers
     GTest::gtest
     GTest::gtest_main
+    VulkanSC::PCUtil
     $<TARGET_NAME_IF_EXISTS:PkgConfig::XCB>
     $<TARGET_NAME_IF_EXISTS:PkgConfig::X11>
     $<TARGET_NAME_IF_EXISTS:PkgConfig::WAYlAND_CLIENT>
