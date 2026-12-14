@@ -6879,64 +6879,64 @@ bool Device::PreCallValidateGetMemoryNativeBufferOHOS(VkDevice device, const VkM
 #endif  // VK_USE_PLATFORM_OHOS
 
 // vkCmdSetDepthClampEnableEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetDepthClampEnableEXT-commandBuffer-parameter"
 
 // vkCmdSetPolygonModeEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetPolygonModeEXT-commandBuffer-parameter"
 
 // vkCmdSetRasterizationSamplesEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetRasterizationSamplesEXT-commandBuffer-parameter"
 
 // vkCmdSetSampleMaskEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetSampleMaskEXT-commandBuffer-parameter"
 
 // vkCmdSetAlphaToCoverageEnableEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetAlphaToCoverageEnableEXT-commandBuffer-parameter"
 
 // vkCmdSetAlphaToOneEnableEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetAlphaToOneEnableEXT-commandBuffer-parameter"
 
 // vkCmdSetLogicOpEnableEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetLogicOpEnableEXT-commandBuffer-parameter"
 
 // vkCmdSetColorBlendEnableEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetColorBlendEnableEXT-commandBuffer-parameter"
 
 // vkCmdSetColorBlendEquationEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetColorBlendEquationEXT-commandBuffer-parameter"
 
 // vkCmdSetColorWriteMaskEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetColorWriteMaskEXT-commandBuffer-parameter"
 
 // vkCmdSetTessellationDomainOriginEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetTessellationDomainOriginEXT-commandBuffer-parameter"
 
 // vkCmdSetRasterizationStreamEXT:
 // Checked by chassis: commandBuffer: kVUIDUndefined
 
 // vkCmdSetConservativeRasterizationModeEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetConservativeRasterizationModeEXT-commandBuffer-parameter"
 
 // vkCmdSetExtraPrimitiveOverestimationSizeEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetExtraPrimitiveOverestimationSizeEXT-commandBuffer-parameter"
 
 // vkCmdSetDepthClipEnableEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetDepthClipEnableEXT-commandBuffer-parameter"
 
 // vkCmdSetSampleLocationsEnableEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetSampleLocationsEnableEXT-commandBuffer-parameter"
 
 // vkCmdSetColorBlendAdvancedEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetColorBlendAdvancedEXT-commandBuffer-parameter"
 
 // vkCmdSetProvokingVertexModeEXT:
 // Checked by chassis: commandBuffer: kVUIDUndefined
 
 // vkCmdSetLineRasterizationModeEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetLineRasterizationModeEXT-commandBuffer-parameter"
 
 // vkCmdSetLineStippleEnableEXT:
-// Checked by chassis: commandBuffer: kVUIDUndefined
+// Checked by chassis: commandBuffer: "VUID-vkCmdSetLineStippleEnableEXT-commandBuffer-parameter"
 
 // vkCmdSetDepthClipNegativeOneToOneEXT:
 // Checked by chassis: commandBuffer: kVUIDUndefined

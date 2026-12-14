@@ -2752,6 +2752,8 @@ TEST_F(NegativeDynamicState, RasterizationConservative) {
 }
 
 TEST_F(NegativeDynamicState, MaxFragmentDualSrcAttachmentsDynamicBlendEnable) {
+    // This test case requires SPIR-V debug information
+    RequiresSpvDebugInfo();
     TEST_DESCRIPTION(
         "Test drawing with dual source blending with too many fragment output attachments, but using dynamic blending.");
     SetTargetApiVersion(VK_API_VERSION_1_1);
@@ -4735,6 +4737,8 @@ TEST_F(NegativeDynamicState, SetDepthBias2EXTDepthBiasControlFeaturesDisabled) {
 }
 
 TEST_F(NegativeDynamicState, AlphaToCoverageOutputNoAlpha) {
+    // This test case requires SPIR-V debug information
+    RequiresSpvDebugInfo();
     TEST_DESCRIPTION("Dynamically set alphaToCoverageEnabled to true and not have component set.");
     AddRequiredExtensions(VK_EXT_EXTENDED_DYNAMIC_STATE_3_EXTENSION_NAME);
     AddRequiredFeature(vkt::Feature::extendedDynamicState3AlphaToCoverageEnable);
@@ -5680,6 +5684,9 @@ TEST_F(NegativeDynamicState, DynamicRenderingDynamicSampleLocationsEnable) {
 }
 
 TEST_F(NegativeDynamicState, DynamicSampleLocationsGridSize) {
+    // TODO: This test case requires SPIR-V debug information even though the tested VUs should not due to incorrectly structured
+    // upstream validation code
+    RequiresSpvDebugInfo();
     TEST_DESCRIPTION("Test sample locations grid size");
 
     AddRequiredExtensions(VK_EXT_SAMPLE_LOCATIONS_EXTENSION_NAME);
@@ -5748,6 +5755,8 @@ TEST_F(NegativeDynamicState, DynamicSampleLocationsGridSize) {
 }
 
 TEST_F(NegativeDynamicState, InterpolateAtSample) {
+    // This test case requires SPIR-V debug information
+    RequiresSpvDebugInfo();
     TEST_DESCRIPTION("Test using spirv instruction InterpolateAtSample");
 
     AddRequiredExtensions(VK_EXT_SAMPLE_LOCATIONS_EXTENSION_NAME);

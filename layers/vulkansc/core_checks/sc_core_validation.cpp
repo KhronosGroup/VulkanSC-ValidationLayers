@@ -726,7 +726,7 @@ bool Device::PreCallValidateCreateDescriptorSetLayout(VkDevice device, const VkD
         }
 
         if (requested_immutable_samplers > sc_device_state->sc_object_limits_.maxImmutableSamplersPerDescriptorSetLayout) {
-            skip |= LogError("VUID-VkDescriptorSetLayoutCreateInfo-descriptorCount-05071", device, error_obj.location,
+            skip |= LogError("VUID-vkCreateDescriptorSetLayout-pCreateInfo-05071", device, error_obj.location,
                              "the total immutable samplers (%u) across the specified bindings exceeds the limit requested "
                              "in VkDeviceObjectReservationCreateInfo::maxImmutableSamplersPerDescriptorSetLayout (%u).",
                              requested_immutable_samplers,

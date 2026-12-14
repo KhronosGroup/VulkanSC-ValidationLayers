@@ -112,6 +112,8 @@ TEST_F(NegativePipelineTopology, PointSizeNonDynamicAndRestricted) {
 }
 
 TEST_F(NegativePipelineTopology, PointSizeNonDynamicAndUnrestricted) {
+    // This test case requires SPIR-V debug information
+    RequiresSpvDebugInfo();
     TEST_DESCRIPTION(
         "Create a pipeline using TOPOLOGY_POINT_LIST but do not set PointSize in vertex shader, with "
         "dynamicPrimitiveTopologyUnrestricted is true, but not dynamic state.");
@@ -377,6 +379,8 @@ TEST_F(NegativePipelineTopology, DynamicPrimitiveRestartEnablePatchList) {
 }
 
 TEST_F(NegativePipelineTopology, PointSizeDynamicAndUnrestricted) {
+    // This test case requires SPIR-V debug information
+    RequiresSpvDebugInfo();
     AddRequiredExtensions(VK_EXT_EXTENDED_DYNAMIC_STATE_EXTENSION_NAME);
     AddRequiredExtensions(VK_EXT_EXTENDED_DYNAMIC_STATE_3_EXTENSION_NAME);
     AddRequiredFeature(vkt::Feature::extendedDynamicState);
@@ -406,8 +410,10 @@ TEST_F(NegativePipelineTopology, PointSizeDynamicAndUnrestricted) {
     m_command_buffer.End();
 }
 
-// Not supported in Vulkan SC: VK_EXT_extended_dynamic_state3
-TEST_F(NegativePipelineTopology, DISABLED_PatchListTopology) {
+TEST_F(NegativePipelineTopology, PatchListTopology) {
+    // TODO: This test case requires SPIR-V debug information even though the tested VUs should not due to incorrectly structured
+    // upstream validation code
+    RequiresSpvDebugInfo();
     AddRequiredExtensions(VK_EXT_EXTENDED_DYNAMIC_STATE_EXTENSION_NAME);
     AddOptionalExtensions(VK_EXT_EXTENDED_DYNAMIC_STATE_3_EXTENSION_NAME);
     AddRequiredFeature(vkt::Feature::extendedDynamicState);
@@ -447,8 +453,10 @@ TEST_F(NegativePipelineTopology, DISABLED_PatchListTopology) {
     m_command_buffer.End();
 }
 
-// Not supported in Vulkan SC: VK_EXT_extended_dynamic_state3
-TEST_F(NegativePipelineTopology, DISABLED_PatchListTopologyNoShader) {
+TEST_F(NegativePipelineTopology, PatchListTopologyNoShader) {
+    // TODO: This test case requires SPIR-V debug information even though the tested VUs should not due to incorrectly structured
+    // upstream validation code
+    RequiresSpvDebugInfo();
     AddRequiredExtensions(VK_EXT_EXTENDED_DYNAMIC_STATE_EXTENSION_NAME);
     AddOptionalExtensions(VK_EXT_EXTENDED_DYNAMIC_STATE_3_EXTENSION_NAME);
     AddRequiredFeature(vkt::Feature::extendedDynamicState);

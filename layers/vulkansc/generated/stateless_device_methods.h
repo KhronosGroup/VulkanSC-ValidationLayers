@@ -625,6 +625,46 @@ bool PreCallValidateCmdSetPrimitiveRestartEnableEXT(VkCommandBuffer commandBuffe
                                                     const ErrorObject& error_obj) const override;
 bool PreCallValidateCmdSetColorWriteEnableEXT(VkCommandBuffer commandBuffer, uint32_t attachmentCount,
                                               const VkBool32* pColorWriteEnables, const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetDepthClampEnableEXT(VkCommandBuffer commandBuffer, VkBool32 depthClampEnable,
+                                              const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetPolygonModeEXT(VkCommandBuffer commandBuffer, VkPolygonMode polygonMode,
+                                         const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetRasterizationSamplesEXT(VkCommandBuffer commandBuffer, VkSampleCountFlagBits rasterizationSamples,
+                                                  const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetSampleMaskEXT(VkCommandBuffer commandBuffer, VkSampleCountFlagBits samples,
+                                        const VkSampleMask* pSampleMask, const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetAlphaToCoverageEnableEXT(VkCommandBuffer commandBuffer, VkBool32 alphaToCoverageEnable,
+                                                   const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetAlphaToOneEnableEXT(VkCommandBuffer commandBuffer, VkBool32 alphaToOneEnable,
+                                              const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetLogicOpEnableEXT(VkCommandBuffer commandBuffer, VkBool32 logicOpEnable,
+                                           const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetColorBlendEnableEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount,
+                                              const VkBool32* pColorBlendEnables, const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetColorBlendEquationEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount,
+                                                const VkColorBlendEquationEXT* pColorBlendEquations,
+                                                const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetColorWriteMaskEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount,
+                                            const VkColorComponentFlags* pColorWriteMasks,
+                                            const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetTessellationDomainOriginEXT(VkCommandBuffer commandBuffer, VkTessellationDomainOrigin domainOrigin,
+                                                      const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetConservativeRasterizationModeEXT(VkCommandBuffer commandBuffer,
+                                                           VkConservativeRasterizationModeEXT conservativeRasterizationMode,
+                                                           const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetExtraPrimitiveOverestimationSizeEXT(VkCommandBuffer commandBuffer, float extraPrimitiveOverestimationSize,
+                                                              const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetDepthClipEnableEXT(VkCommandBuffer commandBuffer, VkBool32 depthClipEnable,
+                                             const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetSampleLocationsEnableEXT(VkCommandBuffer commandBuffer, VkBool32 sampleLocationsEnable,
+                                                   const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetColorBlendAdvancedEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount,
+                                                const VkColorBlendAdvancedEXT* pColorBlendAdvanced,
+                                                const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetLineRasterizationModeEXT(VkCommandBuffer commandBuffer, VkLineRasterizationModeEXT lineRasterizationMode,
+                                                   const ErrorObject& error_obj) const override;
+bool PreCallValidateCmdSetLineStippleEnableEXT(VkCommandBuffer commandBuffer, VkBool32 stippledLineEnable,
+                                               const ErrorObject& error_obj) const override;
 #ifdef VK_USE_PLATFORM_SCI
 bool PreCallValidateCreateSemaphoreSciSyncPoolNV(VkDevice device, const VkSemaphoreSciSyncPoolCreateInfoNV* pCreateInfo,
                                                  const VkAllocationCallbacks* pAllocator, VkSemaphoreSciSyncPoolNV* pSemaphorePool,

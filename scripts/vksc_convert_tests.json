@@ -29,7 +29,8 @@
             ]
         },
         {
-            "reason": "These test cases are not relevant for Vulkan SC as the device object reservation already cross-validate with general max object counts",
+            "reason":
+                "These test cases are not relevant for Vulkan SC as the device object reservation already cross-validate with general max object counts",
             "cases": [
                 "NegativeMemory.AllocationCount",
                 "NegativeSampler.AllocationCount"
@@ -64,7 +65,8 @@
             ]
         },
         {
-            "reason": "TODO: Not supported in Vulkan SC: assumes availability of pre-Vulkan 1.2 functionality, although it's only due to incorrect spec",
+            "reason":
+                "TODO: Not supported in Vulkan SC: assumes availability of pre-Vulkan 1.2 functionality, although it's only due to incorrect spec",
             "cases": [
                 "NegativeShaderLimits.MaxFragmentCombinedOutputResources"
             ]
@@ -280,14 +282,6 @@
             ]
         },
         {
-            "reason": "Not supported in Vulkan SC: VK_EXT_extended_dynamic_state3",
-            "cases": [
-                "NegativePipelineTopology.PatchListTopology",
-                "NegativePipelineTopology.PatchListTopologyNoShader",
-                "PositivePipelineTopology.PatchListTopology"
-            ]
-        },
-        {
             "reason": "Not supported in Vulkan SC: VK_EXT_descriptor_heap",
             "cases": [
                 "NegativeBuffer.DescriptorHeapSparse",
@@ -310,14 +304,16 @@
             ]
         },
         {
-            "reason": "TODO: These tests check things that are hacked in without spec support the debug utils additions expected here",
+            "reason":
+                "TODO: These tests check things that are hacked in without spec support the debug utils additions expected here",
             "cases": [
                 "PositiveDebugExtensions.VkDebugUtilsObjectNameInfoEXTExtendsCreateInfo",
                 "PositiveDebugExtensions.VkDebugUtilsObjectTagInfoEXTExtendsCreateInfo"
             ]
         },
         {
-            "reason": "TODO: This test is disabled because the sync validation layer crashes on cleanup if the case is skipped mid-run",
+            "reason":
+                "TODO: This test is disabled because the sync validation layer crashes on cleanup if the case is skipped mid-run",
             "cases": [
                 "NegativeSyncVal.QSBufferEvents"
             ]
@@ -353,13 +349,17 @@
     ],
     "modify": [
         {
-            "reason": "TODO: This test case requires SPIR-V debug information even though the tested VUs should not due to incorrectly structured upstream validation code",
+            "reason":
+                "TODO: This test case requires SPIR-V debug information even though the tested VUs should not due to incorrectly structured upstream validation code",
             "cases": [
                 "NegativeDynamicState.BlendConstantsNotBound",
                 "NegativeDynamicState.ColorWriteNotSet",
                 "NegativeDynamicState.ColorWriteNotSet2",
+                "NegativeDynamicState.DynamicSampleLocationsGridSize",
                 "NegativeDynamicState.ExtendedDynamicStateSetViewportScissor",
                 "NegativePipelineTopology.DynamicPrimitiveRestartEnablePatchList",
+                "NegativePipelineTopology.PatchListTopology",
+                "NegativePipelineTopology.PatchListTopologyNoShader",
                 "NegativeShaderSpirv.DuplicatedSpecializationConstantID",
                 "NegativeShaderSpirv.SpecializationOffsetOutOfBounds",
                 "NegativeShaderSpirv.SpecializationSizeOutOfBounds",
@@ -477,6 +477,9 @@
                 "NegativeDescriptors.ImmutableSamplerIdenticallyDefinedFilterMinmax",
                 "NegativeDescriptors.OpArrayLengthStaticallyUsed",
                 "NegativeDescriptors.WriteDescriptorSetConsecutiveUpdates",
+                "NegativeDynamicState.AlphaToCoverageOutputNoAlpha",
+                "NegativeDynamicState.InterpolateAtSample",
+                "NegativeDynamicState.MaxFragmentDualSrcAttachmentsDynamicBlendEnable",
                 "NegativeDynamicState.VertexInputLocationMissing",
                 "NegativeFragmentShadingRate.PrimitiveFragmentShadingRateWriteMultiViewportLimitDynamic",
                 "NegativeFragmentShadingRate.PrimitiveWriteMultiViewportLimit",
@@ -516,8 +519,10 @@
                 "NegativePipelineLayout.DescriptorTypeMismatchNonCombinedImageSampler",
                 "NegativePipelineLayout.MissingDescriptor",
                 "NegativePipelineLayout.UniformBlockNotProvided",
-                "NegativePipelineTopology.PointSize",
                 "NegativePipelineTopology.DynamicPrimitiveRestartEnable",
+                "NegativePipelineTopology.PointSize",
+                "NegativePipelineTopology.PointSizeDynamicAndUnrestricted",
+                "NegativePipelineTopology.PointSizeNonDynamicAndUnrestricted",
                 "NegativeProtectedMemory.MixingProtectedResources",
                 "NegativeSampler.CustomBorderColorFormatUndefined",
                 "NegativeSampler.CustomBorderColorFormatUndefinedNonCombined",

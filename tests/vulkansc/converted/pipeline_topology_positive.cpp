@@ -598,8 +598,7 @@ TEST_F(PositivePipelineTopology, PrimitiveTopologyListRestartDynamic) {
     pipe.CreateGraphicsPipeline();
 }
 
-// Not supported in Vulkan SC: VK_EXT_extended_dynamic_state3
-TEST_F(PositivePipelineTopology, DISABLED_PatchListTopology) {
+TEST_F(PositivePipelineTopology, PatchListTopology) {
     AddRequiredExtensions(VK_EXT_EXTENDED_DYNAMIC_STATE_EXTENSION_NAME);
     AddOptionalExtensions(VK_EXT_EXTENDED_DYNAMIC_STATE_3_EXTENSION_NAME);
     AddRequiredFeature(vkt::Feature::extendedDynamicState);

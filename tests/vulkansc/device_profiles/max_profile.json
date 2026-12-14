@@ -3,7 +3,7 @@
     "profiles": {
         "MAX_PROFILE": {
             "version": 1,
-            "api-version": "1.0.22",
+            "api-version": "1.0.23",
             "label": "Max Vulkan SC Profile",
             "description": "Profile that supports everything possible",
             "contributors": {},
@@ -357,6 +357,26 @@
                     "extendedDynamicState2": true,
                     "extendedDynamicState2LogicOp": true,
                     "extendedDynamicState2PatchControlPoints": true
+                },
+                "VkPhysicalDeviceExtendedDynamicState3FeaturesEXT": {
+                    "extendedDynamicState3TessellationDomainOrigin": true,
+                    "extendedDynamicState3DepthClampEnable": true,
+                    "extendedDynamicState3PolygonMode": true,
+                    "extendedDynamicState3RasterizationSamples": true,
+                    "extendedDynamicState3SampleMask": true,
+                    "extendedDynamicState3AlphaToCoverageEnable": true,
+                    "extendedDynamicState3AlphaToOneEnable": true,
+                    "extendedDynamicState3LogicOpEnable": true,
+                    "extendedDynamicState3ColorBlendEnable": true,
+                    "extendedDynamicState3ColorBlendEquation": true,
+                    "extendedDynamicState3ColorWriteMask": true,
+                    "extendedDynamicState3ConservativeRasterizationMode": true,
+                    "extendedDynamicState3ExtraPrimitiveOverestimationSize": true,
+                    "extendedDynamicState3DepthClipEnable": true,
+                    "extendedDynamicState3SampleLocationsEnable": true,
+                    "extendedDynamicState3ColorBlendAdvanced": true,
+                    "extendedDynamicState3LineRasterizationMode": true,
+                    "extendedDynamicState3LineStippleEnable": true
                 },
                 "VkPhysicalDeviceColorWriteEnableFeaturesEXT": {
                     "colorWriteEnable": true
@@ -873,6 +893,9 @@
                     "uniformTexelBufferOffsetAlignmentBytes": 16
                 },
                 "VkPhysicalDeviceRobustness2PropertiesEXT": {},
+                "VkPhysicalDeviceExtendedDynamicState3PropertiesEXT": {
+                    "dynamicPrimitiveTopologyUnrestricted": true
+                },
                 "VkPhysicalDeviceCustomBorderColorPropertiesEXT": {
                     "maxCustomBorderColorSamplers": 4294967000
                 }
@@ -945,6 +968,7 @@
                 "VK_NV_external_sci_sync": 1,
                 "VK_NV_external_memory_sci_buf": 1,
                 "VK_EXT_extended_dynamic_state2": 1,
+                "VK_EXT_extended_dynamic_state3": 1,
                 "VK_EXT_color_write_enable": 1,
                 "VK_EXT_application_parameters": 1,
                 "VK_NV_external_sci_sync2": 1,

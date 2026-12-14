@@ -1157,6 +1157,108 @@ bool Context::ValidatePnextFeatureStructContents(const Location& loc, const VkBa
                 skip |= ValidateBool32(pNext_loc.dot(Field::colorWriteEnable), structure->colorWriteEnable);
             }
         } break;
+
+        // Validation code for VkPhysicalDeviceExtendedDynamicState3FeaturesEXT structure members
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_FEATURES_EXT: {  // Covers
+                                                                                         // VUID-VkPhysicalDeviceExtendedDynamicState3FeaturesEXT-sType-sType
+            if (is_const_param) {
+                [[maybe_unused]] const Location pNext_loc = loc.pNext(Struct::VkPhysicalDeviceExtendedDynamicState3FeaturesEXT);
+                VkPhysicalDeviceExtendedDynamicState3FeaturesEXT* structure =
+                    (VkPhysicalDeviceExtendedDynamicState3FeaturesEXT*)header;
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3TessellationDomainOrigin),
+                                       structure->extendedDynamicState3TessellationDomainOrigin);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3DepthClampEnable),
+                                       structure->extendedDynamicState3DepthClampEnable);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3PolygonMode),
+                                       structure->extendedDynamicState3PolygonMode);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3RasterizationSamples),
+                                       structure->extendedDynamicState3RasterizationSamples);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3SampleMask),
+                                       structure->extendedDynamicState3SampleMask);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3AlphaToCoverageEnable),
+                                       structure->extendedDynamicState3AlphaToCoverageEnable);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3AlphaToOneEnable),
+                                       structure->extendedDynamicState3AlphaToOneEnable);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3LogicOpEnable),
+                                       structure->extendedDynamicState3LogicOpEnable);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3ColorBlendEnable),
+                                       structure->extendedDynamicState3ColorBlendEnable);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3ColorBlendEquation),
+                                       structure->extendedDynamicState3ColorBlendEquation);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3ColorWriteMask),
+                                       structure->extendedDynamicState3ColorWriteMask);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3RasterizationStream),
+                                       structure->extendedDynamicState3RasterizationStream);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3ConservativeRasterizationMode),
+                                       structure->extendedDynamicState3ConservativeRasterizationMode);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3ExtraPrimitiveOverestimationSize),
+                                       structure->extendedDynamicState3ExtraPrimitiveOverestimationSize);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3DepthClipEnable),
+                                       structure->extendedDynamicState3DepthClipEnable);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3SampleLocationsEnable),
+                                       structure->extendedDynamicState3SampleLocationsEnable);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3ColorBlendAdvanced),
+                                       structure->extendedDynamicState3ColorBlendAdvanced);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3ProvokingVertexMode),
+                                       structure->extendedDynamicState3ProvokingVertexMode);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3LineRasterizationMode),
+                                       structure->extendedDynamicState3LineRasterizationMode);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3LineStippleEnable),
+                                       structure->extendedDynamicState3LineStippleEnable);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3DepthClipNegativeOneToOne),
+                                       structure->extendedDynamicState3DepthClipNegativeOneToOne);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3ViewportWScalingEnable),
+                                       structure->extendedDynamicState3ViewportWScalingEnable);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3ViewportSwizzle),
+                                       structure->extendedDynamicState3ViewportSwizzle);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3CoverageToColorEnable),
+                                       structure->extendedDynamicState3CoverageToColorEnable);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3CoverageToColorLocation),
+                                       structure->extendedDynamicState3CoverageToColorLocation);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3CoverageModulationMode),
+                                       structure->extendedDynamicState3CoverageModulationMode);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3CoverageModulationTableEnable),
+                                       structure->extendedDynamicState3CoverageModulationTableEnable);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3CoverageModulationTable),
+                                       structure->extendedDynamicState3CoverageModulationTable);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3CoverageReductionMode),
+                                       structure->extendedDynamicState3CoverageReductionMode);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3RepresentativeFragmentTestEnable),
+                                       structure->extendedDynamicState3RepresentativeFragmentTestEnable);
+
+                skip |= ValidateBool32(pNext_loc.dot(Field::extendedDynamicState3ShadingRateImageEnable),
+                                       structure->extendedDynamicState3ShadingRateImageEnable);
+            }
+        } break;
 #ifdef VK_USE_PLATFORM_SCI
 
         // Validation code for VkPhysicalDeviceExternalSciSync2FeaturesNV structure members
@@ -1206,6 +1308,9 @@ bool Context::ValidatePnextStructContents(const Location& loc, const VkBaseOutSt
             if (is_const_param) {
                 [[maybe_unused]] const Location pNext_loc = loc.pNext(Struct::VkPipelineLayoutCreateInfo);
                 VkPipelineLayoutCreateInfo* structure = (VkPipelineLayoutCreateInfo*)header;
+                skip |= ValidateStructPnext(pNext_loc, structure->pNext, 0, nullptr, GeneratedVulkanHeaderVersion,
+                                            "VUID-VkPipelineLayoutCreateInfo-pNext-pNext", kVUIDUndefined, true);
+
                 skip |= ValidateReservedFlags(pNext_loc.dot(Field::flags), structure->flags,
                                               "VUID-VkPipelineLayoutCreateInfo-flags-zerobitmask");
 
@@ -2784,7 +2889,7 @@ bool Instance::PreCallValidateCreateDevice(VkPhysicalDevice physicalDevice, cons
                                        "VUID-vkCreateDevice-pCreateInfo-parameter", "VUID-VkDeviceCreateInfo-sType-sType");
     if (pCreateInfo != nullptr) {
         [[maybe_unused]] const Location pCreateInfo_loc = loc.dot(Field::pCreateInfo);
-        constexpr std::array<VkStructureType, 81> allowed_structs_VkDeviceCreateInfo = {
+        constexpr std::array<VkStructureType, 82> allowed_structs_VkDeviceCreateInfo = {
             VK_STRUCTURE_TYPE_APPLICATION_PARAMETERS_EXT,
             VK_STRUCTURE_TYPE_DEVICE_GROUP_DEVICE_CREATE_INFO,
             VK_STRUCTURE_TYPE_DEVICE_OBJECT_RESERVATION_CREATE_INFO,
@@ -2805,6 +2910,7 @@ bool Instance::PreCallValidateCreateDevice(VkPhysicalDevice physicalDevice, cons
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES,
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DYNAMIC_RENDERING_LOCAL_READ_FEATURES,
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_2_FEATURES_EXT,
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_FEATURES_EXT,
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT,
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_MEMORY_SCI_BUF_FEATURES_NV,
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_MEMORY_SCREEN_BUFFER_FEATURES_QNX,
@@ -4202,6 +4308,9 @@ bool Device::PreCallValidateCreatePipelineLayout(VkDevice device, const VkPipeli
                                        "VUID-VkPipelineLayoutCreateInfo-sType-sType");
     if (pCreateInfo != nullptr) {
         [[maybe_unused]] const Location pCreateInfo_loc = loc.dot(Field::pCreateInfo);
+        skip |= context.ValidateStructPnext(pCreateInfo_loc, pCreateInfo->pNext, 0, nullptr, GeneratedVulkanHeaderVersion,
+                                            "VUID-VkPipelineLayoutCreateInfo-pNext-pNext", kVUIDUndefined, true);
+
         skip |= context.ValidateReservedFlags(pCreateInfo_loc.dot(Field::flags), pCreateInfo->flags,
                                               "VUID-VkPipelineLayoutCreateInfo-flags-zerobitmask");
 
@@ -5554,7 +5663,7 @@ bool Instance::PreCallValidateGetPhysicalDeviceProperties2(VkPhysicalDevice phys
                                        "VUID-VkPhysicalDeviceProperties2-sType-sType");
     if (pProperties != nullptr) {
         [[maybe_unused]] const Location pProperties_loc = loc.dot(Field::pProperties);
-        constexpr std::array<VkStructureType, 39> allowed_structs_VkPhysicalDeviceProperties2 = {
+        constexpr std::array<VkStructureType, 40> allowed_structs_VkPhysicalDeviceProperties2 = {
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT,
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT,
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT,
@@ -5562,6 +5671,7 @@ bool Instance::PreCallValidateGetPhysicalDeviceProperties2(VkPhysicalDevice phys
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES,
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT,
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DRIVER_PROPERTIES,
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_PROPERTIES_EXT,
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT,
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES,
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR,
@@ -10868,6 +10978,296 @@ bool Device::PreCallValidateCmdSetColorWriteEnableEXT(VkCommandBuffer commandBuf
         context.ValidateBool32Array(loc.dot(Field::attachmentCount), loc.dot(Field::pColorWriteEnables), attachmentCount,
                                     pColorWriteEnables, true, true, "VUID-vkCmdSetColorWriteEnableEXT-attachmentCount-arraylength",
                                     "VUID-vkCmdSetColorWriteEnableEXT-pColorWriteEnables-parameter");
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetDepthClampEnableEXT(VkCommandBuffer commandBuffer, VkBool32 depthClampEnable,
+                                                      const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |= context.ValidateBool32(loc.dot(Field::depthClampEnable), depthClampEnable);
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetPolygonModeEXT(VkCommandBuffer commandBuffer, VkPolygonMode polygonMode,
+                                                 const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |= context.ValidateRangedEnum(loc.dot(Field::polygonMode), vvl::Enum::VkPolygonMode, polygonMode,
+                                       "VUID-vkCmdSetPolygonModeEXT-polygonMode-parameter");
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetRasterizationSamplesEXT(VkCommandBuffer commandBuffer, VkSampleCountFlagBits rasterizationSamples,
+                                                          const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |= context.ValidateFlags(loc.dot(Field::rasterizationSamples), vvl::FlagBitmask::VkSampleCountFlagBits,
+                                  AllVkSampleCountFlagBits, rasterizationSamples, kRequiredSingleBit,
+                                  "VUID-vkCmdSetRasterizationSamplesEXT-rasterizationSamples-parameter", nullptr, false);
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetSampleMaskEXT(VkCommandBuffer commandBuffer, VkSampleCountFlagBits samples,
+                                                const VkSampleMask* pSampleMask, const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |= context.ValidateFlags(loc.dot(Field::samples), vvl::FlagBitmask::VkSampleCountFlagBits, AllVkSampleCountFlagBits,
+                                  samples, kRequiredSingleBit, "VUID-vkCmdSetSampleMaskEXT-samples-parameter", nullptr, false);
+    skip |= context.ValidateArray(loc.dot(Field::samples), loc.dot(Field::pSampleMask), (samples + 31) / 32, &pSampleMask, true,
+                                  false, kVUIDUndefined, "VUID-vkCmdSetSampleMaskEXT-pSampleMask-parameter");
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetAlphaToCoverageEnableEXT(VkCommandBuffer commandBuffer, VkBool32 alphaToCoverageEnable,
+                                                           const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |= context.ValidateBool32(loc.dot(Field::alphaToCoverageEnable), alphaToCoverageEnable);
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetAlphaToOneEnableEXT(VkCommandBuffer commandBuffer, VkBool32 alphaToOneEnable,
+                                                      const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |= context.ValidateBool32(loc.dot(Field::alphaToOneEnable), alphaToOneEnable);
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetLogicOpEnableEXT(VkCommandBuffer commandBuffer, VkBool32 logicOpEnable,
+                                                   const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |= context.ValidateBool32(loc.dot(Field::logicOpEnable), logicOpEnable);
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetColorBlendEnableEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment,
+                                                      uint32_t attachmentCount, const VkBool32* pColorBlendEnables,
+                                                      const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |=
+        context.ValidateBool32Array(loc.dot(Field::attachmentCount), loc.dot(Field::pColorBlendEnables), attachmentCount,
+                                    pColorBlendEnables, true, true, "VUID-vkCmdSetColorBlendEnableEXT-attachmentCount-arraylength",
+                                    "VUID-vkCmdSetColorBlendEnableEXT-pColorBlendEnables-parameter");
+    if (!skip)
+        skip |= manual_PreCallValidateCmdSetColorBlendEnableEXT(commandBuffer, firstAttachment, attachmentCount, pColorBlendEnables,
+                                                                context);
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetColorBlendEquationEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment,
+                                                        uint32_t attachmentCount,
+                                                        const VkColorBlendEquationEXT* pColorBlendEquations,
+                                                        const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |=
+        context.ValidateArray(loc.dot(Field::attachmentCount), loc.dot(Field::pColorBlendEquations), attachmentCount,
+                              &pColorBlendEquations, true, true, "VUID-vkCmdSetColorBlendEquationEXT-attachmentCount-arraylength",
+                              "VUID-vkCmdSetColorBlendEquationEXT-pColorBlendEquations-parameter");
+    if (pColorBlendEquations != nullptr) {
+        for (uint32_t attachmentIndex = 0; attachmentIndex < attachmentCount; ++attachmentIndex) {
+            [[maybe_unused]] const Location pColorBlendEquations_loc = loc.dot(Field::pColorBlendEquations, attachmentIndex);
+            skip |= context.ValidateRangedEnum(pColorBlendEquations_loc.dot(Field::srcColorBlendFactor), vvl::Enum::VkBlendFactor,
+                                               pColorBlendEquations[attachmentIndex].srcColorBlendFactor,
+                                               "VUID-VkColorBlendEquationEXT-srcColorBlendFactor-parameter");
+
+            skip |= context.ValidateRangedEnum(pColorBlendEquations_loc.dot(Field::dstColorBlendFactor), vvl::Enum::VkBlendFactor,
+                                               pColorBlendEquations[attachmentIndex].dstColorBlendFactor,
+                                               "VUID-VkColorBlendEquationEXT-dstColorBlendFactor-parameter");
+
+            skip |= context.ValidateRangedEnum(pColorBlendEquations_loc.dot(Field::colorBlendOp), vvl::Enum::VkBlendOp,
+                                               pColorBlendEquations[attachmentIndex].colorBlendOp,
+                                               "VUID-VkColorBlendEquationEXT-colorBlendOp-parameter");
+
+            skip |= context.ValidateRangedEnum(pColorBlendEquations_loc.dot(Field::srcAlphaBlendFactor), vvl::Enum::VkBlendFactor,
+                                               pColorBlendEquations[attachmentIndex].srcAlphaBlendFactor,
+                                               "VUID-VkColorBlendEquationEXT-srcAlphaBlendFactor-parameter");
+
+            skip |= context.ValidateRangedEnum(pColorBlendEquations_loc.dot(Field::dstAlphaBlendFactor), vvl::Enum::VkBlendFactor,
+                                               pColorBlendEquations[attachmentIndex].dstAlphaBlendFactor,
+                                               "VUID-VkColorBlendEquationEXT-dstAlphaBlendFactor-parameter");
+
+            skip |= context.ValidateRangedEnum(pColorBlendEquations_loc.dot(Field::alphaBlendOp), vvl::Enum::VkBlendOp,
+                                               pColorBlendEquations[attachmentIndex].alphaBlendOp,
+                                               "VUID-VkColorBlendEquationEXT-alphaBlendOp-parameter");
+        }
+    }
+    if (!skip)
+        skip |= manual_PreCallValidateCmdSetColorBlendEquationEXT(commandBuffer, firstAttachment, attachmentCount,
+                                                                  pColorBlendEquations, context);
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetColorWriteMaskEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment,
+                                                    uint32_t attachmentCount, const VkColorComponentFlags* pColorWriteMasks,
+                                                    const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |= context.ValidateFlagsArray(loc.dot(Field::attachmentCount), loc.dot(Field::pColorWriteMasks),
+                                       vvl::FlagBitmask::VkColorComponentFlagBits, AllVkColorComponentFlagBits, attachmentCount,
+                                       pColorWriteMasks, true, "VUID-vkCmdSetColorWriteMaskEXT-attachmentCount-arraylength",
+                                       "VUID-vkCmdSetColorWriteMaskEXT-pColorWriteMasks-parameter");
+    if (!skip)
+        skip |= manual_PreCallValidateCmdSetColorWriteMaskEXT(commandBuffer, firstAttachment, attachmentCount, pColorWriteMasks,
+                                                              context);
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetTessellationDomainOriginEXT(VkCommandBuffer commandBuffer,
+                                                              VkTessellationDomainOrigin domainOrigin,
+                                                              const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |= context.ValidateRangedEnum(loc.dot(Field::domainOrigin), vvl::Enum::VkTessellationDomainOrigin, domainOrigin,
+                                       "VUID-vkCmdSetTessellationDomainOriginEXT-domainOrigin-parameter");
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetConservativeRasterizationModeEXT(VkCommandBuffer commandBuffer,
+                                                                   VkConservativeRasterizationModeEXT conservativeRasterizationMode,
+                                                                   const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |= context.ValidateRangedEnum(loc.dot(Field::conservativeRasterizationMode), vvl::Enum::VkConservativeRasterizationModeEXT,
+                                       conservativeRasterizationMode,
+                                       "VUID-vkCmdSetConservativeRasterizationModeEXT-conservativeRasterizationMode-parameter");
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetExtraPrimitiveOverestimationSizeEXT(VkCommandBuffer commandBuffer,
+                                                                      float extraPrimitiveOverestimationSize,
+                                                                      const ErrorObject& error_obj) const {
+    bool skip = false;
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetDepthClipEnableEXT(VkCommandBuffer commandBuffer, VkBool32 depthClipEnable,
+                                                     const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |= context.ValidateBool32(loc.dot(Field::depthClipEnable), depthClipEnable);
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetSampleLocationsEnableEXT(VkCommandBuffer commandBuffer, VkBool32 sampleLocationsEnable,
+                                                           const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |= context.ValidateBool32(loc.dot(Field::sampleLocationsEnable), sampleLocationsEnable);
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetColorBlendAdvancedEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment,
+                                                        uint32_t attachmentCount,
+                                                        const VkColorBlendAdvancedEXT* pColorBlendAdvanced,
+                                                        const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |=
+        context.ValidateArray(loc.dot(Field::attachmentCount), loc.dot(Field::pColorBlendAdvanced), attachmentCount,
+                              &pColorBlendAdvanced, true, true, "VUID-vkCmdSetColorBlendAdvancedEXT-attachmentCount-arraylength",
+                              "VUID-vkCmdSetColorBlendAdvancedEXT-pColorBlendAdvanced-parameter");
+    if (pColorBlendAdvanced != nullptr) {
+        for (uint32_t attachmentIndex = 0; attachmentIndex < attachmentCount; ++attachmentIndex) {
+            [[maybe_unused]] const Location pColorBlendAdvanced_loc = loc.dot(Field::pColorBlendAdvanced, attachmentIndex);
+            skip |= context.ValidateRangedEnum(pColorBlendAdvanced_loc.dot(Field::advancedBlendOp), vvl::Enum::VkBlendOp,
+                                               pColorBlendAdvanced[attachmentIndex].advancedBlendOp,
+                                               "VUID-VkColorBlendAdvancedEXT-advancedBlendOp-parameter");
+
+            skip |= context.ValidateBool32(pColorBlendAdvanced_loc.dot(Field::srcPremultiplied),
+                                           pColorBlendAdvanced[attachmentIndex].srcPremultiplied);
+
+            skip |= context.ValidateBool32(pColorBlendAdvanced_loc.dot(Field::dstPremultiplied),
+                                           pColorBlendAdvanced[attachmentIndex].dstPremultiplied);
+
+            skip |= context.ValidateRangedEnum(pColorBlendAdvanced_loc.dot(Field::blendOverlap), vvl::Enum::VkBlendOverlapEXT,
+                                               pColorBlendAdvanced[attachmentIndex].blendOverlap,
+                                               "VUID-VkColorBlendAdvancedEXT-blendOverlap-parameter");
+
+            skip |= context.ValidateBool32(pColorBlendAdvanced_loc.dot(Field::clampResults),
+                                           pColorBlendAdvanced[attachmentIndex].clampResults);
+        }
+    }
+    if (!skip)
+        skip |= manual_PreCallValidateCmdSetColorBlendAdvancedEXT(commandBuffer, firstAttachment, attachmentCount,
+                                                                  pColorBlendAdvanced, context);
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetLineRasterizationModeEXT(VkCommandBuffer commandBuffer,
+                                                           VkLineRasterizationModeEXT lineRasterizationMode,
+                                                           const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |=
+        context.ValidateRangedEnum(loc.dot(Field::lineRasterizationMode), vvl::Enum::VkLineRasterizationMode, lineRasterizationMode,
+                                   "VUID-vkCmdSetLineRasterizationModeEXT-lineRasterizationMode-parameter");
+    return skip;
+}
+
+bool Device::PreCallValidateCmdSetLineStippleEnableEXT(VkCommandBuffer commandBuffer, VkBool32 stippledLineEnable,
+                                                       const ErrorObject& error_obj) const {
+    bool skip = false;
+    Context context(*this, error_obj, extensions);
+    [[maybe_unused]] const Location loc = error_obj.location;
+    if (!IsExtEnabled(extensions.vk_ext_extended_dynamic_state3))
+        skip |= OutputExtensionError(loc, {vvl::Extension::_VK_EXT_extended_dynamic_state3});
+    skip |= context.ValidateBool32(loc.dot(Field::stippledLineEnable), stippledLineEnable);
     return skip;
 }
 

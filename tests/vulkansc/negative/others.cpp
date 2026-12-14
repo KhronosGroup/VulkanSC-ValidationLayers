@@ -246,13 +246,13 @@ TEST_F(VkSCLayerTest, CreateDescriptorSetLayoutExceededImmutableSamplerLimit) {
     VkDescriptorSetLayout layout = VK_NULL_HANDLE;
 
     // Should fail with all bindings
-    m_errorMonitor->SetDesiredError("VUID-VkDescriptorSetLayoutCreateInfo-descriptorCount-05071");
+    m_errorMonitor->SetDesiredError("VUID-vkCreateDescriptorSetLayout-pCreateInfo-05071");
     vksc::CreateDescriptorSetLayout(m_device->handle(), &create_info, nullptr, &layout);
     m_errorMonitor->VerifyFound();
 
     // Should still fail if we exclude the last binding
     create_info.bindingCount--;
-    m_errorMonitor->SetDesiredError("VUID-VkDescriptorSetLayoutCreateInfo-descriptorCount-05071");
+    m_errorMonitor->SetDesiredError("VUID-vkCreateDescriptorSetLayout-pCreateInfo-05071");
     vksc::CreateDescriptorSetLayout(m_device->handle(), &create_info, nullptr, &layout);
     m_errorMonitor->VerifyFound();
 
