@@ -840,6 +840,27 @@ bool Device::PreCallValidateCreateComputePipelines(VkDevice device, VkPipelineCa
             }
 
             auto offline_create_info = vku::FindStructInPNextChain<VkPipelineOfflineCreateInfo>(pCreateInfos[i].pNext);
+
+            if (!disabled[shader_validation])
+            {
+                auto pipeline_entry = pipeline_cache_state->GetPipeline(offline_create_info);
+                
+                if (pipeline_entry != nullptr && pipeline_entry->GetJsonData() != nullptr)
+                {
+                    if (pipeline_entry->IsParseStatusOK()) {
+                        const char* messages = nullptr;
+                        if (!vpjValidateComputePipeline(pipeline_validator_, pipeline_entry->GetJsonData(), &pCreateInfos[i],
+                                                        &messages)) {
+                            skip |= LogError(kVUID_SC_PipelineCacheData_PipelineJsonInvalid, device, create_info_loc,
+                                             "Failed to validate pipeline json:\n%s\n", messages);
+                        }
+                    } else {
+                        skip |= LogError(kVUID_SC_PipelineCacheData_PipelineJsonInvalid, device, create_info_loc,
+                                         "Failed to parse pipeline json:\n%s\n", pipeline_entry->GetParserMessages());
+                    }
+                }
+            }
+
             skip |= ValidatePipelineEntryStage(0, pCreateInfos[i].stage, pipeline_cache_state.get(), offline_create_info,
                                                error_obj.location.dot(Field::pCreateInfos, i),
                                                error_obj.location.dot(Field::pCreateInfos, i).dot(Field::stage));
@@ -881,6 +902,28 @@ bool Device::PreCallValidateCreateGraphicsPipelines(VkDevice device, VkPipelineC
             }
 
             auto offline_create_info = vku::FindStructInPNextChain<VkPipelineOfflineCreateInfo>(pCreateInfos[i].pNext);
+
+            if (!disabled[shader_validation])
+            {
+                auto pipeline_entry = pipeline_cache_state->GetPipeline(offline_create_info);
+                if (pipeline_entry != nullptr && pipeline_entry->GetJsonData() != nullptr)
+                {
+                    if (pipeline_entry->IsParseStatusOK()) {
+                        const char* messages = nullptr;
+                        if (!vpjValidateGraphicsPipeline(pipeline_validator_, pipeline_entry->GetJsonData(), &pCreateInfos[i],
+                                                         &messages)) {
+                            skip |= LogError(kVUID_SC_PipelineCacheData_PipelineJsonInvalid, device,
+                                create_info_loc.pNext(Struct::VkPipelineOfflineCreateInfo),
+                                "Failed to validate pipeline json:\n%s\n", messages);
+                        }
+                    } else {
+                        skip |= LogError(kVUID_SC_PipelineCacheData_PipelineJsonInvalid, device,
+                            create_info_loc.pNext(Struct::VkPipelineOfflineCreateInfo),
+                                "Failed to parse pipeline json:\n%s\n", pipeline_entry->GetParserMessages());
+                    }
+                }
+            }
+
             for (uint32_t stage_index = 0; stage_index < pCreateInfos[i].stageCount; ++stage_index) {
                 skip |= ValidatePipelineEntryStage(stage_index, pCreateInfos[i].pStages[stage_index], pipeline_cache_state.get(),
                                                    offline_create_info, error_obj.location.dot(Field::pCreateInfos, i),

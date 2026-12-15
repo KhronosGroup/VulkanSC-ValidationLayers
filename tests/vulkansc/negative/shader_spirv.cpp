@@ -18,7 +18,10 @@ TEST_F(VkSCNegativeShaderSpirv, ComputeEntryPointNameMismatch) {
     vksc::ComputePipelineBuilder builder(this);
     builder.Init(vksc::Shader::Compute(kSampleComputeShaderSpv).EntryPoint("WrongEntryPointName"));
 
-    RETURN_IF_SKIP(Init());
+    RETURN_IF_SKIP(InitFramework());
+    auto vksc10_features = vku::InitStruct<VkPhysicalDeviceVulkanSC10Features>();
+    vksc10_features.shaderAtomicInstructions = VK_FALSE;
+    RETURN_IF_SKIP(InitState(nullptr, &vksc10_features));
 
     m_errorMonitor->SetDesiredError("VUID-VkPipelineShaderStageCreateInfo-pName-05027");
     builder.CreatePipeline(*m_device);
@@ -31,7 +34,11 @@ TEST_F(VkSCNegativeShaderSpirv, GraphicsEntryPointNameMismatch) {
     vksc::GraphicsPipelineBuilder builder(this);
     builder.InitVsFs(vksc::Shader::Vertex(kSampleVertexShaderSpv), vksc::Shader::Fragment(kSampleFragmentShaderSpv));
 
-    RETURN_IF_SKIP(Init());
+    RETURN_IF_SKIP(InitFramework());
+    auto vksc10_features = vku::InitStruct<VkPhysicalDeviceVulkanSC10Features>();
+    vksc10_features.shaderAtomicInstructions = VK_FALSE;
+    RETURN_IF_SKIP(InitState(nullptr, &vksc10_features));
+
     InitRenderTarget();
 
     const char* wrong_name = "WrongEntryPointName";
@@ -55,7 +62,10 @@ TEST_F(VkSCNegativeShaderSpirv, ComputeEntryPointNameNull) {
     vksc::ComputePipelineBuilder builder(this);
     builder.Init(vksc::Shader::Compute(kSampleComputeShaderSpv).EntryPoint(nullptr));
 
-    RETURN_IF_SKIP(Init());
+    RETURN_IF_SKIP(InitFramework());
+    auto vksc10_features = vku::InitStruct<VkPhysicalDeviceVulkanSC10Features>();
+    vksc10_features.shaderAtomicInstructions = VK_FALSE;
+    RETURN_IF_SKIP(InitState(nullptr, &vksc10_features));
 
     m_errorMonitor->SetDesiredFailureMsg(kWarningBit, "UNASSIGNED-PipelineCacheData-SpirvDepValMissingInfo");
     builder.CreatePipeline(*m_device);
@@ -68,7 +78,11 @@ TEST_F(VkSCNegativeShaderSpirv, GraphicsEntryPointNameNull) {
     vksc::GraphicsPipelineBuilder builder(this);
     builder.InitVsFs(vksc::Shader::Vertex(kSampleVertexShaderSpv), vksc::Shader::Fragment(kSampleFragmentShaderSpv));
 
-    RETURN_IF_SKIP(Init());
+    RETURN_IF_SKIP(InitFramework());
+    auto vksc10_features = vku::InitStruct<VkPhysicalDeviceVulkanSC10Features>();
+    vksc10_features.shaderAtomicInstructions = VK_FALSE;
+    RETURN_IF_SKIP(InitState(nullptr, &vksc10_features));
+
     InitRenderTarget();
 
     builder.stage_ci[0].pName = "main";

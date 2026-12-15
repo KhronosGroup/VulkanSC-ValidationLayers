@@ -710,7 +710,7 @@ void FreeAllDispatchObjects() {
 HandleWrapper::HandleWrapper(DebugReport* dr) : Logger(dr) {}
 HandleWrapper::~HandleWrapper() {}
 
-DispatchInstance::DispatchInstance(const VkInstanceCreateInfo* pCreateInfo) : HandleWrapper(new DebugReport) {
+DispatchInstance::DispatchInstance(const VkInstanceCreateInfo* pCreateInfo) : HandleWrapper(new DebugReport), create_info(pCreateInfo) {
     uint32_t specified_version = (pCreateInfo->pApplicationInfo ? pCreateInfo->pApplicationInfo->apiVersion : VK_API_VERSION_1_0);
     api_version = VK_MAKE_API_VERSION(VK_API_VERSION_VARIANT(specified_version), VK_API_VERSION_MAJOR(specified_version),
                                       VK_API_VERSION_MINOR(specified_version), 0);
@@ -933,6 +933,7 @@ DispatchDevice::DispatchDevice(DispatchInstance* instance, VkPhysicalDevice gpu,
       api_version(stateless_device_data.api_version),
       extensions(stateless_device_data.extensions),
       enabled_features(stateless_device_data.enabled_features),
+      create_info(pCreateInfo),
       phys_dev_mem_props(stateless_device_data.phys_dev_mem_props),
       phys_dev_props(stateless_device_data.phys_dev_props),
       phys_dev_props_core11(stateless_device_data.phys_dev_props_core11),

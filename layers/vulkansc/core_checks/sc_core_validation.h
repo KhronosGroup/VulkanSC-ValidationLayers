@@ -21,6 +21,7 @@
 #include "core_checks/core_validation.h"
 #include "vulkansc/state_tracker/sc_state_tracker.h"
 #include "stateless/sl_spirv.h"
+#include <vulkan/pcjson/vksc_pipeline_json.h>
 
 namespace vvl::sc {
 class PipelineCacheData;
@@ -82,9 +83,17 @@ class Device : public vvl::sc::DeviceProxy<CoreChecks> {
     void InitFilters();
 
     core::sc::Instance* instance_vo_;
+    VpjValidator pipeline_validator_{};
 
   public:
-    Device(vvl::DispatchDevice* dev, core::sc::Instance* instance_vo) : BaseClass(dev, instance_vo), instance_vo_(instance_vo) {}
+    Device(vvl::DispatchDevice* dev, core::sc::Instance* instance_vo) : BaseClass(dev, instance_vo), instance_vo_(instance_vo),
+      pipeline_validator_(vpjCreateValidator(dev->dispatch_instance->create_info.ptr(), dev->create_info.ptr())) {}
+    ~Device() {
+      vpjDestroyValidator(pipeline_validator_);
+    }
+    Device(const Device&) = delete;
+    Device& operator=(const Device&) = delete;
+    Device(Device&& device) = delete;
 
     bool ValidateObjectRequestCount(VkDevice device, const Location& loc, const char* vuid, const char* object_name_plural,
                                     size_t existing_count, const char* requested_count_name, uint32_t requested_count,

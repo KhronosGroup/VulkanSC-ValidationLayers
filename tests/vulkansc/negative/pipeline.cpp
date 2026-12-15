@@ -370,3 +370,69 @@ TEST_F(VkSCNegativePipeline, CreatePipelineCacheNoMatch) {
     m_errorMonitor->VerifyFound();
     pipeline_cache_data[sizeof(VkPipelineCacheHeaderVersionSafetyCriticalOne)] ^= 1;
 }
+
+TEST_F(VkSCNegativePipeline, ValidateComputePipelinesMissingFeature) {
+    TEST_DESCRIPTION("Test vkCreate*Pipelines usage with a basePipeline");
+
+    AddRequiredExtensions("VK_KHR_synchronization2");
+
+    vksc::ComputePipelineBuilder builder(this);
+    builder.SetPipelineJsonData(kSampleComputePipelineJsonWithFeatures);
+    builder.Init(vksc::Shader::Compute(kSampleComputeShaderSpv));
+
+    RETURN_IF_SKIP(Init());
+
+    m_errorMonitor->SetDesiredError("UNASSIGNED-PipelineCacheData-PipelineJsonInvalid");
+    builder.CreatePipeline(*m_device);
+    m_errorMonitor->VerifyFound();
+}
+
+TEST_F(VkSCNegativePipeline, ValidateComputePipelinesMissingExtension) {
+    TEST_DESCRIPTION("Test vkCreate*Pipelines usage with a basePipeline");
+
+    AddRequiredFeature(vkt::Feature::timelineSemaphore);
+
+    vksc::ComputePipelineBuilder builder(this);
+    builder.SetPipelineJsonData(kSampleComputePipelineJsonWithFeatures);
+    builder.Init(vksc::Shader::Compute(kSampleComputeShaderSpv));
+
+    RETURN_IF_SKIP(Init());
+
+    m_errorMonitor->SetDesiredError("UNASSIGNED-PipelineCacheData-PipelineJsonInvalid");
+    builder.CreatePipeline(*m_device);
+    m_errorMonitor->VerifyFound();
+}
+
+TEST_F(VkSCNegativePipeline, ValidateGraphicsPipelinesMissingFeature) {
+    TEST_DESCRIPTION("If entry point name is specified, then it must match the one in the SPIR-V module when available.");
+
+    AddRequiredExtensions("VK_KHR_synchronization2");
+
+    vksc::GraphicsPipelineBuilder builder(this);
+    builder.SetPipelineJsonData(kSampleGraphicsPipelineJsonWithFeatures);
+    builder.InitVsFs(vksc::Shader::Vertex(kSampleVertexShaderSpv), vksc::Shader::Fragment(kSampleFragmentShaderSpv));
+
+    RETURN_IF_SKIP(Init());
+    InitRenderTarget();
+
+    m_errorMonitor->SetDesiredError("UNASSIGNED-PipelineCacheData-PipelineJsonInvalid");
+    builder.CreatePipeline(*m_device);
+    m_errorMonitor->VerifyFound();
+}
+
+TEST_F(VkSCNegativePipeline, ValidateGraphicsPipelinesMissingExtension) {
+    TEST_DESCRIPTION("If entry point name is specified, then it must match the one in the SPIR-V module when available.");
+
+    AddRequiredFeature(vkt::Feature::timelineSemaphore);
+
+    vksc::GraphicsPipelineBuilder builder(this);
+    builder.SetPipelineJsonData(kSampleGraphicsPipelineJsonWithFeatures);
+    builder.InitVsFs(vksc::Shader::Vertex(kSampleVertexShaderSpv), vksc::Shader::Fragment(kSampleFragmentShaderSpv));
+
+    RETURN_IF_SKIP(Init());
+    InitRenderTarget();
+
+    m_errorMonitor->SetDesiredError("UNASSIGNED-PipelineCacheData-PipelineJsonInvalid");
+    builder.CreatePipeline(*m_device);
+    m_errorMonitor->VerifyFound();
+}

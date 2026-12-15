@@ -23,7 +23,7 @@
 #include <memory>
 #include <vector>
 #include <unordered_map>
-#include <json/json.h>
+#include <vulkan/pcjson/vksc_pipeline_json.h>
 
 namespace vvl::sc {
 
@@ -163,11 +163,32 @@ class PipelineCacheData {
 };
 
 struct PipelineJsonData {
-    Json::Value json{};
+    std::optional<VpjData> data{};
+    VpjParser parser{};
+    bool parse_ok{false};
+    const char* messages = nullptr;
+
     std::vector<std::string> entrypoint_name{};
     std::vector<std::unique_ptr<vku::safe_VkSpecializationInfo>> specialization_info{};
 
     PipelineJsonData(const PipelineCacheData::Entry& cache_entry);
+    ~PipelineJsonData() {
+        vpjDestroyParser(parser);
+    }
+
+    PipelineJsonData(const PipelineJsonData&) = delete;
+    PipelineJsonData& operator=(const PipelineJsonData&) = delete;
+    PipelineJsonData(PipelineJsonData&& pipeline_json_data)
+        : data(std::move(pipeline_json_data.data)),
+          parser(pipeline_json_data.parser),
+          parse_ok(pipeline_json_data.parse_ok),
+          messages(pipeline_json_data.messages),
+          entrypoint_name(std::move(pipeline_json_data.entrypoint_name)),
+          specialization_info(std::move(pipeline_json_data.specialization_info)) {
+        pipeline_json_data.data = {};
+        pipeline_json_data.parser = nullptr;
+    }
+    PipelineJsonData& operator=(PipelineJsonData&&) = delete;
 };
 
 class PipelineCache : public vvl::PipelineCache {
@@ -219,6 +240,18 @@ class PipelineCache : public vvl::PipelineCache {
                 return nullptr;
             }
         }
+
+        const VpjData* GetJsonData() const {
+            if (json_data_.data) {
+                return &json_data_.data.value();
+            } else {
+                return nullptr;
+            }
+        }
+
+        const bool IsParseStatusOK() const { return json_data_.parse_ok; }
+
+        const char* GetParserMessages() const { return json_data_.messages; }
 
       private:
         ShaderStages InitShaderStages(const DeviceState& state_data, const PipelineCacheData::Entry& cache_entry);

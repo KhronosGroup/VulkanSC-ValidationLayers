@@ -10,6 +10,7 @@
  */
 
 #include "../framework/vksc_layer_validation_tests.h"
+#include "../framework/vksc_test_pipeline_helper.h"
 
 TEST_F(VkSCPositivePipeline, PipelineCacheCreateInfo) {
     TEST_DESCRIPTION("Test that we can create pipeline caches based on the infos specified at device create time");
@@ -46,4 +47,35 @@ TEST_F(VkSCPositivePipeline, PipelineCacheCreateInfo) {
         vksc::CreatePipelineCache(m_device->handle(), &pc_create_infos[i], nullptr, &pipeline_cache);
         vksc::DestroyPipelineCache(m_device->handle(), pipeline_cache, nullptr);
     }
+}
+
+TEST_F(VkSCPositivePipeline, ValidateComputePipelines) {
+    TEST_DESCRIPTION("Test vkCreate*Pipelines usage with a basePipeline");
+
+    AddRequiredExtensions("VK_KHR_synchronization2");
+    AddRequiredFeature(vkt::Feature::timelineSemaphore);
+
+    vksc::ComputePipelineBuilder builder(this);
+    builder.SetPipelineJsonData(kSampleComputePipelineJsonWithFeatures);
+    builder.Init(vksc::Shader::Compute(kSampleComputeShaderSpv));
+
+    RETURN_IF_SKIP(Init());
+
+    builder.CreatePipeline(*m_device);
+}
+
+TEST_F(VkSCPositivePipeline, ValidateGraphicsPipelines) {
+    TEST_DESCRIPTION("If entry point name is specified, then it must match the one in the SPIR-V module when available.");
+
+    AddRequiredExtensions("VK_KHR_synchronization2");
+    AddRequiredFeature(vkt::Feature::timelineSemaphore);
+
+    vksc::GraphicsPipelineBuilder builder(this);
+    builder.SetPipelineJsonData(kSampleGraphicsPipelineJsonWithFeatures);
+    builder.InitVsFs(vksc::Shader::Vertex(kSampleVertexShaderSpv), vksc::Shader::Fragment(kSampleFragmentShaderSpv));
+
+    RETURN_IF_SKIP(Init());
+    InitRenderTarget();
+
+    builder.CreatePipeline(*m_device);
 }

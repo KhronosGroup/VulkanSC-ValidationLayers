@@ -30,90 +30,50 @@
 namespace vvl::sc {
 
 PipelineJsonData::PipelineJsonData(const PipelineCacheData::Entry& cache_entry) {
-    auto parse_entrypoint_name = [](const Json::Value& entrypoint_name) -> std::string {
-        if (entrypoint_name.isString()) {
-            auto result = entrypoint_name.asString();
-            if (result != "" && result != "NULL") {
-                return result;
-            }
-        }
-        return std::string();
-    };
-
-    auto parse_spec_info = [](const Json::Value& spec_info) -> std::unique_ptr<vku::safe_VkSpecializationInfo> {
-        if (spec_info.isObject()) {
-            auto result = std::make_unique<vku::safe_VkSpecializationInfo>();
-            result->mapEntryCount = spec_info["mapEntryCount"].asUInt();
-            auto map_entries = new VkSpecializationMapEntry[result->mapEntryCount];
-            auto map_entries_json = spec_info["pMapEntries"];
-            auto data_json = spec_info["pData"];
-            for (uint32_t i = 0; i < result->mapEntryCount; ++i) {
-                map_entries[i].constantID = map_entries_json[i]["constantID"].asUInt();
-                map_entries[i].offset = map_entries_json[i]["offset"].asUInt();
-                map_entries[i].size = map_entries_json[i]["size"].asUInt();
-            }
-            result->pMapEntries = map_entries;
-            result->dataSize = spec_info["dataSize"].asUInt();
-
-            std::byte* data = nullptr;
-            bool data_parsed = false;
-            if (data_json.isArray()) {
-                // Parse specialization data as array
-                if (data_json.size() == result->dataSize) {
-                    data = new std::byte[result->dataSize];
-                    for (size_t data_idx = 0; data_idx < result->dataSize; ++data_idx) {
-                        data[data_idx] = static_cast<std::byte>(data_json[static_cast<uint32_t>(data_idx)].asUInt());
-                    }
-                    data_parsed = true;
-                }
-            } else if (data_json.isString()) {
-                // Parse specialization data as Base64 string
-                auto parsed_data = utils::decode_base64(data_json.asString());
-                if (parsed_data.has_value() && parsed_data->size() == result->dataSize) {
-                    data = new std::byte[result->dataSize];
-                    for (size_t data_idx = 0; data_idx < result->dataSize; ++data_idx) {
-                        data[data_idx] = static_cast<std::byte>((*parsed_data)[data_idx]);
-                    }
-                    data_parsed = true;
-                }
-            }
-
-            if (data_parsed) {
-                result->pData = data;
-                return result;
-            } else {
-                delete[](data);
-            }
-        }
-        return nullptr;
-    };
-
     if (cache_entry.JSONDataSize() > 0) {
-        std::string json_string(cache_entry.JSONData(), static_cast<std::size_t>(cache_entry.JSONDataSize()));
-        std::istringstream json_stream(json_string);
-        std::string json_errors{};
-        Json::CharReaderBuilder builder{};
-        bool parse_ok = Json::parseFromStream(builder, json_stream, &this->json, &json_errors);
+        const auto get_pipeline_type = [](const VpjData& pipeline_data) {
+            const VkBaseInStructure* in_struct =
+                reinterpret_cast<const VkBaseInStructure*>(pipeline_data.graphicsPipelineState.pGraphicsPipeline);
+            return in_struct->sType;
+        };
+
+        data = VpjData{};
+
+        VpjParser parser = vpjCreateParser();
+        vpjSetAcceptLegacyInvalidInputData(parser, true);
+        parse_ok = vpjParsePipelineJson(parser, cache_entry.JSONData(), &data.value(), &messages);
+
         if (parse_ok) {
-            auto graphics_pipe_state = this->json["GraphicsPipelineState"];
-            if (graphics_pipe_state != Json::nullValue) {
-                auto stages = graphics_pipe_state["GraphicsPipeline"]["pStages"];
-                uint32_t stage_count = graphics_pipe_state["GraphicsPipeline"]["stageCount"].asUInt();
+            if (get_pipeline_type(*data) == VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO) {
+                const VkGraphicsPipelineCreateInfo* graphics_pipeline =
+                    static_cast<const VkGraphicsPipelineCreateInfo*>(data->graphicsPipelineState.pGraphicsPipeline);  
+
+                uint32_t stage_count = graphics_pipeline->stageCount;
                 this->entrypoint_name.reserve(stage_count);
                 this->specialization_info.reserve(stage_count);
+                
                 for (uint32_t stage_index = 0; stage_index < stage_count; ++stage_index) {
-                    auto stage = stages[stage_index];
-                    this->entrypoint_name.push_back(parse_entrypoint_name(stage["pName"]));
-                    this->specialization_info.push_back(parse_spec_info(stage["pSpecializationInfo"]));
+                    auto stage = graphics_pipeline->pStages[stage_index];
+                    this->entrypoint_name.push_back(stage.pName);
+                    if (stage.pSpecializationInfo != nullptr) {
+                        this->specialization_info.push_back(
+                            std::make_unique<vku::safe_VkSpecializationInfo>(stage.pSpecializationInfo));
+                    }
                 }
-            }
+            } else if (get_pipeline_type(*data) == VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO) {
+                const VkComputePipelineCreateInfo* compute_pipeline =
+                    static_cast<const VkComputePipelineCreateInfo*>(data->computePipelineState.pComputePipeline);
 
-            auto compute_pipe_state = this->json["ComputePipelineState"];
-            if (compute_pipe_state != Json::nullValue) {
-                auto stage = compute_pipe_state["ComputePipeline"]["stage"];
-                this->entrypoint_name.push_back(parse_entrypoint_name(stage["pName"]));
-                this->specialization_info.push_back(parse_spec_info(stage["pSpecializationInfo"]));
+                auto stage = compute_pipeline->stage;
+                this->entrypoint_name.push_back(stage.pName);
+                if (stage.pSpecializationInfo != nullptr) {
+                    this->specialization_info.push_back(std::make_unique<vku::safe_VkSpecializationInfo>(stage.pSpecializationInfo));
+                }
+            } else {
+                data = VpjData{};
             }
+        } else {
+            data = VpjData{};
         }
     }
 }

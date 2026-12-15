@@ -35,7 +35,10 @@ TEST_F(VkSCPositiveShaderSpirv, ComputeEntryPointNameNull) {
     builder.SetPipelineJsonData(kSampleComputePipelineJson);
     builder.Init(vksc::Shader::Compute(kSampleComputeShaderSpv).EntryPoint(nullptr));
 
-    RETURN_IF_SKIP(Init());
+    RETURN_IF_SKIP(InitFramework());
+    auto vksc10_features = vku::InitStruct<VkPhysicalDeviceVulkanSC10Features>();
+    vksc10_features.shaderAtomicInstructions = VK_FALSE;
+    RETURN_IF_SKIP(InitState(nullptr, &vksc10_features));
 
     m_errorMonitor->ExpectSuccess(kErrorBit | kWarningBit);
     builder.CreatePipeline(*m_device);
@@ -50,7 +53,11 @@ TEST_F(VkSCPositiveShaderSpirv, GraphicsEntryPointNameNull) {
     builder.SetPipelineJsonData(kSampleGraphicsPipelineJson);
     builder.InitVsFs(vksc::Shader::Vertex(kSampleVertexShaderSpv), vksc::Shader::Fragment(kSampleFragmentShaderSpv));
 
-    RETURN_IF_SKIP(Init());
+    RETURN_IF_SKIP(InitFramework());
+    auto vksc10_features = vku::InitStruct<VkPhysicalDeviceVulkanSC10Features>();
+    vksc10_features.shaderAtomicInstructions = VK_FALSE;
+    RETURN_IF_SKIP(InitState(nullptr, &vksc10_features));
+
     InitRenderTarget();
 
     builder.stage_ci[0].pName = "main";
@@ -73,7 +80,10 @@ TEST_F(VkSCPositiveShaderSpirv, MissingSpecializationInfo) {
     builder.SetPipelineJsonData(kSampleComputePipelineWithSpecializationConstantJson);
     builder.Init(vksc::Shader::Compute(kComputeShaderWithSpecializationConstantSpv));
 
-    RETURN_IF_SKIP(Init());
+    RETURN_IF_SKIP(InitFramework());
+    auto vksc10_features = vku::InitStruct<VkPhysicalDeviceVulkanSC10Features>();
+    vksc10_features.shaderAtomicInstructions = VK_FALSE;
+    RETURN_IF_SKIP(InitState(nullptr, &vksc10_features));
 
     m_errorMonitor->ExpectSuccess(kErrorBit | kWarningBit);
     builder.CreatePipeline(*m_device);
@@ -89,7 +99,10 @@ TEST_F(VkSCPositiveShaderSpirv, MissingSpecializationInfoBase64) {
     builder.SetPipelineJsonData(kSampleComputePipelineWithBase64SpecializationConstantJson);
     builder.Init(vksc::Shader::Compute(kComputeShaderWithSpecializationConstantSpv));
 
-    RETURN_IF_SKIP(Init());
+    RETURN_IF_SKIP(InitFramework());
+    auto vksc10_features = vku::InitStruct<VkPhysicalDeviceVulkanSC10Features>();
+    vksc10_features.shaderAtomicInstructions = VK_FALSE;
+    RETURN_IF_SKIP(InitState(nullptr, &vksc10_features));
 
     m_errorMonitor->ExpectSuccess(kErrorBit | kWarningBit);
     builder.CreatePipeline(*m_device);

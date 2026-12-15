@@ -592,9 +592,11 @@ if(VULKANSC)
     )
 
     find_package(jsoncpp REQUIRED CONFIG)
+    find_package(VulkanSCPCJson CONFIG REQUIRED)
 
     target_link_libraries(vvl PRIVATE
         jsoncpp_static
+        VulkanSC::PCJson
     )
 endif()
 

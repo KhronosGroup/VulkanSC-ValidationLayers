@@ -308,6 +308,8 @@ class DispatchInstance : public HandleWrapper {
     APIVersion api_version;
     DeviceExtensions extensions{};
 
+    const vku::safe_VkInstanceCreateInfo create_info;
+
     mutable std::vector<std::unique_ptr<BaseInstance>> object_dispatch;
 
     VkInstance instance = VK_NULL_HANDLE;
@@ -359,6 +361,8 @@ class DispatchDevice : public HandleWrapper {
     const DeviceExtensions& extensions;
     const DeviceFeatures& enabled_features;
 
+    const vku::safe_VkDeviceCreateInfo create_info;
+    
     const VkPhysicalDeviceMemoryProperties& phys_dev_mem_props;
     const VkPhysicalDeviceProperties& phys_dev_props;
     const VkPhysicalDeviceVulkan11Properties& phys_dev_props_core11;
