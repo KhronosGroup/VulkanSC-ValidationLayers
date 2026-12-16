@@ -197,6 +197,94 @@
             ]
         },
         {
+            "name": "valijson",
+            "api": "vulkansc",
+            "url": "https://github.com/tristanpenman/valijson.git",
+            "sub_dir": "valijson",
+            "build_dir": "valijson/build",
+            "install_dir": "valijson/build/install",
+            "commit": "v1.0.6"
+        },
+        {
+            "name": "hashlib",
+            "api": "vulkansc",
+            "url": "https://github.com/Cra3z/hashlib.git",
+            "sub_dir": "hashlib",
+            "build_dir": "hashlib/build",
+            "install_dir": "hashlib/build/install",
+            "commit": "v1.0.1",
+            "cmake_options": [
+                "-DHASHLIB_TESTS=OFF"
+            ]
+        },
+        {
+            "name": "cxxopts",
+            "api": "vulkansc",
+            "url": "https://github.com/jarro2783/cxxopts.git",
+            "sub_dir": "cxxopts",
+            "build_dir": "cxxopts/build",
+            "install_dir": "cxxopts/build/install",
+            "commit": "v3.3.1",
+            "cmake_options": [
+                "-DCXXOPTS_BUILD_EXAMPLES=OFF",
+                "-DCXXOPTS_BUILD_TESTS=OFF",
+                "-DCXXOPTS_ENABLE_WARNINGS=OFF"
+            ]
+        },
+        {
+            "name": "VulkanSC-pcutil",
+            "api": "vulkansc",
+            "url": "https://github.com/KhronosGroup/VulkanSC-pcutil.git",
+            "sub_dir": "VulkanSC-pcutil",
+            "build_dir": "VulkanSC-pcutil/build",
+            "install_dir": "VulkanSC-pcutil/build/install",
+            "commit": "vksc1.0.23",
+            "cmake_options": [
+                "-DPCU_ENABLE_INSTALL=ON",
+                "-DPCJSON_ENABLE_INSTALL=OFF",
+                "-DBUILD_TESTS=OFF",
+                "-DBUILD_JSON_GEN_LAYER=OFF",
+                "-DBUILD_VKSCPCINFO=OFF"
+            ],
+            "optional": [
+                "tests"
+            ],
+            "deps": [
+                {
+                    "var_name": "JSONCPP_INSTALL_DIR",
+                    "repo_name": "jsoncpp"
+                },
+                {
+                    "var_name": "VALIJSON_INSTALL_DIR",
+                    "repo_name": "valijson"
+                },
+                {
+                    "var_name": "HASHLIB_INSTALL_DIR",
+                    "repo_name": "hashlib"
+                },
+                {
+                    "var_name": "CXXOPTS_INSTALL_DIR",
+                    "repo_name": "cxxopts"
+                },
+                {
+                    "var_name": "VULKAN_HEADERS_INSTALL_DIR",
+                    "repo_name": "Vulkan-Headers"
+                },
+                {
+                    "var_name": "VULKAN_UTILITY_LIBRARIES_INSTALL_DIR",
+                    "repo_name": "Vulkan-Utility-Libraries"
+                },
+                {
+                    "var_name": "SPIRV_HEADERS_INSTALL_DIR",
+                    "repo_name": "SPIRV-Headers"
+                },
+                {
+                    "var_name": "SPIRV_TOOLS_INSTALL_DIR",
+                    "repo_name": "SPIRV-Tools"
+                }
+            ]
+        },
+        {
             "name": "slang",
             "url": "https://github.com/shader-slang/slang/releases/download/v{release}/slang-{release}-{system}-{arch}.zip",
             "sub_dir": "slang",
@@ -224,62 +312,19 @@
                 "win64",
                 "arm64"
             ]
-        },
-        {
-            "name": "VulkanSC-pcutil",
-            "api": "vulkansc",
-            "url": "https://github.com/KhronosGroup/VulkanSC-pcutil.git",
-            "sub_dir": "VulkanSC-pcutil",
-            "build_dir": "VulkanSC-pcutil/build",
-            "install_dir": "VulkanSC-pcutil/build/install",
-            "commit": "vksc1.0.23",
-            "cmake_options": [
-                "-DUPDATE_DEPS=ON",
-                "-DPCU_ENABLE_INSTALL=ON",
-                "-DPCJSON_ENABLE_INSTALL=OFF",
-                "-DBUILD_TESTS=OFF",
-                "-DBUILD_JSON_GEN_LAYER=OFF",
-                "-DBUILD_VKSCPCINFO=OFF"
-            ],
-            "optional": [
-                "tests"
-            ],
-            "deps": [
-                {
-                    "var_name": "JSONCPP_INSTALL_DIR",
-                    "repo_name": "jsoncpp"
-                },
-                {
-                    "var_name": "VULKAN_HEADERS_INSTALL_DIR",
-                    "repo_name": "Vulkan-Headers"
-                },
-                {
-                    "var_name": "VULKAN_UTILITY_LIBRARIES_INSTALL_DIR",
-                    "repo_name": "Vulkan-Utility-Libraries"
-                },
-                {
-                    "var_name": "SPIRV_HEADERS_INSTALL_DIR",
-                    "repo_name": "SPIRV-Headers"
-                },
-                {
-                    "var_name": "SPIRV_TOOLS_INSTALL_DIR",
-                    "repo_name": "SPIRV-Tools"
-                },
-                {
-                    "var_name": "CXXOPTS_INSTALL_DIR",
-                    "repo_name": "cxxopts"
-                }
-            ]
         }
     ],
     "install_names": {
         "glslang": "GLSLANG_INSTALL_DIR",
         "Vulkan-Headers": "VULKAN_HEADERS_INSTALL_DIR",
         "Vulkan-Utility-Libraries": "VULKAN_UTILITY_LIBRARIES_INSTALL_DIR",
+        "jsoncpp": "JSONCPP_INSTALL_DIR",
+        "valijson": "VALIJSON_INSTALL_DIR",
+        "hashlib": "HASHLIB_INSTALL_DIR",
+        "cxxopts": "CXXOPTS_INSTALL_DIR",
         "VulkanSC-pcutil": "VULKANSC_PCUTIL_INSTALL_DIR",
         "SPIRV-Headers": "SPIRV_HEADERS_INSTALL_DIR",
         "SPIRV-Tools": "SPIRV_TOOLS_INSTALL_DIR",
-        "jsoncpp": "JSONCPP_INSTALL_DIR",
         "googletest": "GOOGLETEST_INSTALL_DIR",
         "mimalloc": "MIMALLOC_INSTALL_DIR",
         "slang": "SLANG_INSTALL_DIR"
