@@ -288,7 +288,31 @@
                         "pSpecializationInfo": "NULL"
                     }
                 ],
-                "pVertexInputState": "NULL",
+                "pVertexInputState": 
+                {
+                    "sType" : "VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO",
+                    "pNext":"NULL",
+                    "flags" : 0,
+                    "vertexBindingDescriptionCount" : 1,
+                    "pVertexBindingDescriptions": 
+                    [
+                    {
+                        "binding" : 0,
+                        "stride" : 16,
+                        "inputRate" : "VK_VERTEX_INPUT_RATE_VERTEX"
+                    }
+                    ],
+                    "vertexAttributeDescriptionCount" : 1,
+                    "pVertexAttributeDescriptions": 
+                    [
+                    {
+                        "location" : 0,
+                        "binding" : 0,
+                        "format" : "VK_FORMAT_R32G32B32A32_SFLOAT",
+                        "offset" : 0
+                    }
+                    ]
+                },
                 "pInputAssemblyState": {
                     "sType": "VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO",
                     "pNext": "NULL",
@@ -354,7 +378,7 @@
                     ]
                 },
                 "layout": "",
-                "renderPass": "",
+                "renderPass": "12",
                 "subpass": 0,
                 "basePipelineHandle": "",
                 "basePipelineIndex": 0
@@ -442,7 +466,31 @@
                         "pSpecializationInfo": "NULL"
                     }
                 ],
-                "pVertexInputState": "NULL",
+                "pVertexInputState":
+                {
+                    "sType" : "VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO",
+                    "pNext":"NULL",
+                    "flags" : 0,
+                    "vertexBindingDescriptionCount" : 0,
+                    "pVertexBindingDescriptions": 
+                    [
+                    {
+                        "binding" : 0,
+                        "stride" : 16,
+                        "inputRate" : "VK_VERTEX_INPUT_RATE_VERTEX"
+                    }
+                    ],
+                    "vertexAttributeDescriptionCount" : 0,
+                    "pVertexAttributeDescriptions": 
+                    [
+                    {
+                        "location" : 0,
+                        "binding" : 0,
+                        "format" : "VK_FORMAT_R32G32B32A32_SFLOAT",
+                        "offset" : 0
+                    }
+                    ]
+                },
                 "pInputAssemblyState": {
                     "sType": "VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO",
                     "pNext": "NULL",
@@ -493,22 +541,13 @@
                     "flags": "0",
                     "logicOpEnable": "VK_FALSE",
                     "logicOp": "VK_LOGIC_OP_CLEAR",
-                    "attachmentCount": 0,
+                    "attachmentCount": 1,
                     "pAttachments": "NULL",
                     "blendConstants": [ 0, 0, 0, 0 ]
                 },
-                "pDynamicState": {
-                    "sType": "VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO",
-                    "pNext": "NULL",
-                    "flags": 0,
-                    "dynamicStateCount": 2,
-                    "pDynamicStates": [
-                        "VK_DYNAMIC_STATE_VIEWPORT",
-                        "VK_DYNAMIC_STATE_SCISSOR"
-                    ]
-                },
+                "pDynamicState": "NULL",
                 "layout": "",
-                "renderPass": "",
+                "renderPass": "12",
                 "subpass": 0,
                 "basePipelineHandle": "",
                 "basePipelineIndex": 0
